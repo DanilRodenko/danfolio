@@ -10,3 +10,4 @@ mlflow/
 *.pt
 *.pth
 notebooks/.ipynb_checkpoints/
+job_screener/models
