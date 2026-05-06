@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+.DS_Store
+mlflow/
+*.pkl
+*.pt
+*.pth
+notebooks/.ipynb_checkpoints/
