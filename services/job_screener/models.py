@@ -4,6 +4,10 @@ from sentence_transformers import SentenceTransformer
 from functools import lru_cache
 from pathlib import Path
 
+from sklearn.preprocessing import LabelEncoder
+from transformers import DistilBertTokenizer, DistilBertForSequenceClassification
+
+
 MODELS_DIR = Path(__file__).parent / "models"
 
 
@@ -27,6 +31,22 @@ def get_xgb():
     # Load the model using joblib
     model = joblib.load(model_path)
     return model
+
+
+@lru_cache(maxsize=1)
+def get_tokenizer():
+    tokenizer = DistilBertTokenizer.from_pretrained(MODELS_DIR / "distilbert_classifier")
+    return tokenizer
+
+@lru_cache(maxsize=1)
+def get_classifier():
+    classifier = DistilBertForSequenceClassification.from_pretrained(MODELS_DIR / "distilbert_classifier")
+    return classifier
+
+@lru_cache(maxsize=1)
+def get_label_encoder():
+    model_path = MODELS_DIR / "label_encoder.joblib"
+    return joblib.load(model_path)
 
 
 if __name__ == "__main__":

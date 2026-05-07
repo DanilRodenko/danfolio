@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 import numpy as np
 import xgboost as xgb
 from sklearn.metrics.pairwise import cosine_similarity
+
 from models import get_sbert, get_xgb
 from utils.text_utils import skill_overlap, text_length_ratio
 router = APIRouter()
