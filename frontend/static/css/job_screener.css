@@ -138,3 +138,19 @@ textarea[readonly] {
     opacity: 0.7;
     cursor: default;
 }
+
+.advice {
+    margin-top: 2rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: left;
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+.advice h3 {
+    margin-bottom: 1rem;
+    color: var(--accent);
+}

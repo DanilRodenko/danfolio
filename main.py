@@ -48,3 +48,17 @@ async def job_screener_parse_job(url: str):
             timeout=30.0
         )
     return response.json()
+
+@app.post("/api/job-screener/advise")
+async def job_screener_advise(request: Request):
+    body = await request.json()
+    async with httpx.AsyncClient() as client:
+        response = await client.post(
+            "http://127.0.0.1:8001/advisor",
+            params={
+                "cv_text": body["resume_text"],
+                "job_text": body["job_text"]
+            },
+            timeout=30.0
+        )
+    return response.json()

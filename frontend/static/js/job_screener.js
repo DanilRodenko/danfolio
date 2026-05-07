@@ -1,7 +1,6 @@
 async function parseResume(file) {
     const formData = new FormData();
     formData.append("file", file);
-
     const response = await fetch("/api/job-screener/parse-cv", {
         method: "POST",
         body: formData
@@ -59,6 +58,15 @@ async function analyze() {
             circle.style.borderColor = "#ef4444";
         }
 
+        const adviceResponse = await fetch("/api/job-screener/advise", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ resume_text: resumeText, job_text: jobText })
+        });
+        const adviceData = await adviceResponse.json();
+        document.getElementById("advice-text").textContent = adviceData.advice;
+        document.getElementById("advice").classList.remove("hidden");
+
     } catch (error) {
         alert("Something went wrong. Please try again.");
     } finally {
@@ -66,6 +74,7 @@ async function analyze() {
         btn.textContent = "Analyze Match";
     }
 }
+
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("resume-file").addEventListener("change", (e) => {
         const file = e.target.files[0];
