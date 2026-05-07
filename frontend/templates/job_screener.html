@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Job Screener — Danil Rodenko</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/job_screener.css">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">DR</a>
+        <ul>
+            <li><a href="/#projects">Projects</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="tool-hero">
+        <h1>NLP Job Screener</h1>
+        <p>Paste your resume and job description — get a match score instantly</p>
+        <div class="tags">
+            <span class="tag">SBERT</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">NLP</span>
+        </div>
+    </section>
+
+    <section class="tool-container">
+        <div class="inputs">
+            <div class="input-group">
+                <label>Your Resume</label>
+                <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Job Description</label>
+                <textarea id="job" placeholder="Paste the job description here..."></textarea>
+            </div>
+        </div>
+
+        <button id="analyze-btn" onclick="analyze()">Analyze Match</button>
+
+        <div id="result" class="result hidden">
+            <div class="score-circle">
+                <span id="score-value">0%</span>
+            </div>
+            <p id="score-label"></p>
+        </div>
+    </section>
+
+    <script src="/static/js/job_screener.js"></script>
+</body>
+</html>
