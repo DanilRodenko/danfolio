@@ -101,3 +101,40 @@ textarea:focus {
     font-size: 1.1rem;
     color: var(--muted);
 }
+
+.file-upload {
+    background: var(--bg2);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    margin-bottom: 0.5rem;
+}
+
+.file-upload:hover {
+    border-color: var(--accent);
+}
+
+#job-url {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    margin-bottom: 0.5rem;
+    transition: border-color 0.2s;
+}
+
+#job-url:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+textarea[readonly] {
+    opacity: 0.7;
+    cursor: default;
+}

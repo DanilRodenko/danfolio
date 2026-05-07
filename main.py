@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, UploadFile, File
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.requests import Request
@@ -27,5 +27,24 @@ async def job_screener_match(request: Request):
                 "resume_text": body["resume_text"],
                 "job_text": body["job_text"]
             }
+        )
+    return response.json()
+
+@app.post("/api/job-screener/parse-cv")
+async def job_screener_parse_cv(file: UploadFile = File(...)):
+    async with httpx.AsyncClient() as client:
+        response = await client.post(
+            "http://127.0.0.1:8001/parse_cv",
+            files={"file": (file.filename, await file.read(), file.content_type)}
+        )
+    return response.json()
+
+@app.get("/api/job-screener/parse-job")
+async def job_screener_parse_job(url: str):
+    async with httpx.AsyncClient() as client:
+        response = await client.get(
+            "http://127.0.0.1:8001/parse-job",
+            params={"url": url},
+            timeout=30.0
         )
     return response.json()

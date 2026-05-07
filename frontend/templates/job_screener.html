@@ -8,47 +8,51 @@
     <link rel="stylesheet" href="/static/css/job_screener.css">
 </head>
 <body>
-    <nav>
-        <a href="/" class="logo">DR</a>
-        <ul>
-            <li><a href="/#projects">Projects</a></li>
-            <li><a href="/#about">About</a></li>
-            <li><a href="/#contact">Contact</a></li>
-        </ul>
-    </nav>
+<nav>
+    <a href="/" class="logo">DR</a>
+    <ul>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
+    </ul>
+</nav>
 
-    <section class="tool-hero">
-        <h1>NLP Job Screener</h1>
-        <p>Paste your resume and job description — get a match score instantly</p>
-        <div class="tags">
-            <span class="tag">SBERT</span>
-            <span class="tag">XGBoost</span>
-            <span class="tag">NLP</span>
-        </div>
-    </section>
-
-    <section class="tool-container">
-        <div class="inputs">
-            <div class="input-group">
-                <label>Your Resume</label>
-                <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+<section class="tool-hero">
+    <h1>NLP Job Screener</h1>
+    <p>Paste your resume and job description — get a match score instantly</p>
+    <div class="tags">
+        <span class="tag">SBERT</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">NLP</span>
+    </div>
+</section>
+<section class="tool-container">
+    <div class="inputs">
+        <div class="input-group">
+            <label>Your Resume (PDF)</label>
+            <div class="file-upload" onclick="document.getElementById('resume-file').click()">
+                <input type="file" id="resume-file" accept=".pdf" style="display:none">
+                <span id="file-label">Click to upload PDF</span>
             </div>
-            <div class="input-group">
-                <label>Job Description</label>
-                <textarea id="job" placeholder="Paste the job description here..."></textarea>
-            </div>
+            <textarea id="resume-text" placeholder="Resume text will appear here..." readonly></textarea>
         </div>
-
-        <button id="analyze-btn" onclick="analyze()">Analyze Match</button>
-
-        <div id="result" class="result hidden">
-            <div class="score-circle">
-                <span id="score-value">0%</span>
-            </div>
-            <p id="score-label"></p>
+        <div class="input-group">
+            <label>Job URL</label>
+            <input type="text" id="job-url" placeholder="https://jobs.example.com/ml-engineer">
+            <textarea id="job-text" placeholder="Job description will appear here..." readonly></textarea>
         </div>
-    </section>
+    </div>
 
-    <script src="/static/js/job_screener.js"></script>
+    <button id="analyze-btn" onclick="analyze()">Analyze Match</button>
+
+    <div id="result" class="result hidden">
+        <div class="score-circle">
+            <span id="score-value">0%</span>
+        </div>
+        <p id="score-label"></p>
+    </div>
+</section>
+
+<script src="/static/js/job_screener.js"></script>
 </body>
 </html>

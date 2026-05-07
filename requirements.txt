@@ -1,5 +1,8 @@
 fastapi
 uvicorn[standard]
-python-dotenv
-httpx
-pydantic
+sentence-transformers
+xgboost
+scikit-learn
+joblib
+numpy
+pymupdf
