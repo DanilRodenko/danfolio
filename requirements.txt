@@ -1,8 +1,34 @@
+# Web framework
 fastapi
-uvicorn[standard]
+uvicorn
+
+# LangGraph / LangChain
+langgraph
+langchain-groq
+langchain-community
+langsmith
+
+# Document parsing
+pypdf
+python-docx
+pytesseract
+pillow
+
+# ML / NLP (job_screener, sentiscope и др.)
+torch
+transformers
 sentence-transformers
-xgboost
 scikit-learn
-joblib
+xgboost
+shap
+
+# Data
+pandas
 numpy
-pymupdf
+
+# Utils
+python-dotenv
+pydantic
+gspread
+google-auth
+requests
