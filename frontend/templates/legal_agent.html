@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal AI Agent — Danil Rodenko</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/legal_agent.css">
+</head>
+<body>
+<nav>
+    <a href="/" class="logo">DR</a>
+    <ul>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="tool-hero">
+    <h1>Legal AI Agent</h1>
+    <p>Upload a contract or paste text — analyze risks, extract clauses, ask questions</p>
+    <div class="tags">
+        <span class="tag">LangGraph</span>
+        <span class="tag">Groq</span>
+        <span class="tag">LangSmith</span>
+    </div>
+</section>
+
+<section class="tool-container">
+
+    <div class="mode-tabs">
+        <button class="tab active" onclick="setMode('text')">Paste Text</button>
+        <button class="tab" onclick="setMode('file')">Upload File</button>
+    </div>
+
+    <div id="text-mode" class="input-group">
+        <label>Contract Text or Question</label>
+        <textarea id="input-text" placeholder="Paste contract text here, or ask a question like: 'Extract the termination clause from this contract: ...'"></textarea>
+    </div>
+
+    <div id="file-mode" class="input-group hidden">
+        <label>Upload Document</label>
+        <div class="file-upload" onclick="document.getElementById('contract-file').click()">
+            <input type="file" id="contract-file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg" style="display:none">
+            <span id="file-label">Click to upload PDF, DOCX, TXT or image</span>
+        </div>
+        <textarea id="question-text" placeholder="Optional: ask a specific question about the document"></textarea>
+    </div>
+
+    <div class="tool-select">
+        <label>Mode (auto-detected if left on Auto)</label>
+        <div class="tool-buttons">
+            <button class="tool-btn active" data-tool="auto" onclick="selectTool(this)">Auto</button>
+            <button class="tool-btn" data-tool="analyzer" onclick="selectTool(this)">Analyze</button>
+            <button class="tool-btn" data-tool="extractor" onclick="selectTool(this)">Extract Clause</button>
+            <button class="tool-btn" data-tool="qa" onclick="selectTool(this)">Q&A</button>
+        </div>
+    </div>
+
+    <button id="analyze-btn" onclick="analyze()">Run Agent</button>
+
+    <div id="result" class="result hidden">
+        <div class="result-header">
+            <span class="tool-badge" id="tool-badge">analyzer</span>
+            <span class="result-title" id="result-title">Analysis Result</span>
+        </div>
+        <div id="result-body"></div>
+    </div>
+
+</section>
+
+<script src="/static/js/legal_agent.js"></script>
+</body>
+</html>

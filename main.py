@@ -1,8 +1,13 @@
+import services.legal_agent.config  # noqa: F401
 from fastapi import FastAPI, UploadFile, File
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.requests import Request
 import httpx
+from services.legal_agent.graph.builder import agent
+from services.legal_agent.tools.document_loader import load_document
+from services.legal_agent.schemas.request import AnalyzeRequest
+from services.legal_agent.schemas.response import AnalyzeResponse
 
 app = FastAPI()
 
@@ -79,3 +84,32 @@ async def scanreceipt_extract(file: UploadFile = File(...)):
 @app.get("/scan-receipt")
 async def scanreceipt_page(request: Request):
     return templates.TemplateResponse(request=request, name="scanreceipt.html")
+
+
+# Legal Agent
+@app.get("/legal-agent")
+async def legal_agent_page(request: Request):
+    return templates.TemplateResponse(request=request, name="legal_agent.html")
+
+@app.post("/legal/analyze", response_model=AnalyzeResponse)
+async def legal_analyze(request: AnalyzeRequest):
+    state = {
+        "input_text": request.input_text or "",
+        "file_path": request.file_path,
+        "tool_choice": None,
+        "extracted_text": None,
+        "analysis_result": None,
+        "messages": [],
+        "error": None
+    }
+
+    if request.file_path:
+        state["extracted_text"] = load_document(request.file_path)
+
+    result = agent.invoke(state)
+
+    return AnalyzeResponse(
+        tool_used=result.get("tool_choice", "unknown"),
+        result=result.get("analysis_result", {}),
+        error=result.get("error")
+    )
