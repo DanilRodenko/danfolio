@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pillow
+pytesseract
+groq
+python-dotenv
+python-multipart

@@ -13,6 +13,7 @@ templates = Jinja2Templates(directory="frontend/templates")
 async def index(request: Request):
     return templates.TemplateResponse(request=request, name="index.html")
 
+# Job Scanner
 @app.get("/job-screener")
 async def job_screener_page(request: Request):
     return templates.TemplateResponse(request=request, name="job_screener.html")
@@ -62,3 +63,19 @@ async def job_screener_advise(request: Request):
             timeout=30.0
         )
     return response.json()
+
+# ScanReceipt
+@app.post("/api/scanreceipt/extract")
+async def scanreceipt_extract(file: UploadFile = File(...)):
+    contents = await file.read()
+    async with httpx.AsyncClient() as client:
+        response = await client.post(
+            "http://127.0.0.1:8002/extract",
+            files={"file": (file.filename, contents, file.content_type)},
+            timeout=30.0
+        )
+    return response.json()
+
+@app.get("/scan-receipt")
+async def scanreceipt_page(request: Request):
+    return templates.TemplateResponse(request=request, name="scanreceipt.html")

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ScanReceipt — Danil Rodenko</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/scanreceipt.css"/>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="/">DR</a>
+    <div class="nav-links">
+      <a href="/projects">Projects</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>ScanReceipt</h1>
+    <p>Upload a photo of any receipt — get structured data instantly. OCR meets LLM.</p>
+    <div class="tags">
+      <span class="tag">Tesseract OCR</span>
+      <span class="tag">Groq</span>
+      <span class="tag">LLaMA 3.3</span>
+      <span class="tag">FastAPI</span>
+      <span class="tag">Python</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="upload-zone" id="drop-zone">
+      <input type="file" id="file-input" accept="image/*"/>
+      <span class="upload-icon">🧾</span>
+      <p>Drop a receipt image here or click to upload</p>
+      <p>PNG, JPG, WEBP supported</p>
+      <div class="filename" id="filename"></div>
+    </div>
+
+    <div id="preview-wrap">
+      <img id="preview-img" src="" alt="Receipt preview"/>
+    </div>
+
+    <button class="btn" id="extract-btn" disabled>Extract Data</button>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      Scanning receipt...
+    </div>
+
+    <div id="result-wrap"></div>
+
+  </div>
+
+  <script src="/static/js/scanreceipt.js"></script>
+</body>
+</html>
